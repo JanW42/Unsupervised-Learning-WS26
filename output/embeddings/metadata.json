@@ -1,0 +1,17 @@
+{
+  "model": "Abiray/harrier-oss-v1-27b-GGUF:Q8_0",
+  "quantization": "Q8_0",
+  "endpoint": "http://127.0.0.1:8080/v1/embeddings",
+  "server_build": "b11925-fae9ac561",
+  "tokenizer_matches_reference": false,
+  "dimension": 5376,
+  "n_documents": 3839,
+  "n_unique_texts": 3837,
+  "n_tokens": 3972019,
+  "cleaning": [
+    "NFKC normalisation",
+    "remove <lb/> markup leftover",
+    "collapse whitespace runs"
+  ],
+  "created": "2026-10-27T17:37:03+00:00"
+}
