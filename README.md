@@ -35,6 +35,22 @@ All the attributes were added manually by historians. This is real-life data, so
 | 26 | `title` | Title of document: Bittschreiben, <sender> to (an) <recipient>, <date>
 | 27 | `text_body` | The text body with HTML markers|
 
+## Notebooks and outputs
+
+- `notebooks/01_descriptive_analysis_rawdata.ipynb` – descriptive analysis of the raw data (missing values, uniqueness, dates, languages, text statistics).
+- `notebooks/02_embedding_preparation.ipynb` – embeds `raw_text` with the Harrier 27B embedding model (multilingual, Q8_0 via `llama-server --embeddings`): cleaning, duplicate-text groups, pre-flight checks (exact token counts, server batch size), the embedding run and a top-5 neighbourhood analysis. Needs a running `llama-server` whose `--ubatch-size` holds the longest text (command in the notebook header).
+
+Once the embedding run (section 5 of notebook 02) has been executed, results are written to `output/embeddings/`:
+
+| File | Content |
+|---|---|
+| `embeddings.npy` | L2-normalised embedding matrix, one row per unique text |
+| `documents.csv` | all documents incl. `text_id` (row index into `embeddings.npy`) |
+| `unique_texts.csv` | one row per unique text incl. all document IDs sharing it and its token count |
+| `metadata.json` | model, quantization, server build, dimension and the cleaning rules used |
+| `top_neighbours.csv` | the 5 most similar documents per document (cosine similarity) |
+| `cache/` | one `.npy` per embedded text, so an interrupted run resumes; not versioned |
+
 
 ### Column List documents_enriched.csv
 
