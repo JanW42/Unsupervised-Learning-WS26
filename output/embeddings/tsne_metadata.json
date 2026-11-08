@@ -1,0 +1,68 @@
+{
+  "method": "t-SNE, n_components=3, metric=cosine, init=pca, learning_rate=auto, max_iter=1000",
+  "selected": {
+    "perplexity": 10,
+    "seed": 42,
+    "silhouette": 0.3084644377231598,
+    "davies_bouldin": 1.1510646896501422,
+    "language_purity": 0.8253931022500218,
+    "best_k": 3
+  },
+  "runs": {
+    "5": {
+      "perplexity": 5,
+      "seed": 42,
+      "seconds": 50.65135097503662,
+      "best_k": 4,
+      "silhouette": 0.29164236783981323,
+      "davies_bouldin": 1.1349090694495128,
+      "language_purity": 0.8168968812440275
+    },
+    "10": {
+      "perplexity": 10,
+      "seed": 42,
+      "seconds": 188.1092631816864,
+      "best_k": 3,
+      "silhouette": 0.3084644377231598,
+      "davies_bouldin": 1.1510646896501422,
+      "language_purity": 0.8253931022500218
+    },
+    "30": {
+      "perplexity": 30,
+      "seed": 42,
+      "seconds": 311.11619687080383,
+      "best_k": 3,
+      "silhouette": 0.2970861494541168,
+      "davies_bouldin": 1.2652458573202499,
+      "language_purity": 0.8250108591781774
+    },
+    "50": {
+      "perplexity": 50,
+      "seed": 42,
+      "seconds": 61.39918899536133,
+      "best_k": 3,
+      "silhouette": 0.2913486957550049,
+      "davies_bouldin": 1.2953095749803143,
+      "language_purity": 0.8171314394926592
+    }
+  },
+  "seed_stability": [
+    {
+      "seed": 42,
+      "silhouette": 0.3084644377231598,
+      "jaccard_vs_seed42": 1.0
+    },
+    {
+      "seed": 1,
+      "silhouette": 0.3134009540081024,
+      "jaccard_vs_seed42": 0.4827309666550124
+    },
+    {
+      "seed": 2,
+      "silhouette": 0.3143751323223114,
+      "jaccard_vs_seed42": 0.4796141521282341
+    }
+  ],
+  "n_points": 3837,
+  "created": "2026-11-02T23:24:11.740492+00:00"
+}

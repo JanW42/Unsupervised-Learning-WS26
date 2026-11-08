@@ -39,6 +39,7 @@ All the attributes were added manually by historians. This is real-life data, so
 
 - `notebooks/01_descriptive_analysis_rawdata.ipynb` – descriptive analysis of the raw data (missing values, uniqueness, dates, languages, text statistics).
 - `notebooks/02_embedding_preparation.ipynb` – embeds `raw_text` with the Harrier 27B embedding model (multilingual, Q8_0 via `llama-server --embeddings`): cleaning, duplicate-text groups, pre-flight checks (exact token counts, server batch size), the embedding run and a top-5 neighbourhood analysis. Needs a running `llama-server` whose `--ubatch-size` holds the longest text (command in the notebook header).
+- `notebooks/03_tsne_visualization.ipynb` – projects the embedding matrix with 3D t-SNE (perplexity grid + seed stability check, structure scored via silhouette / Davies-Bouldin / language purity), colours points by language and year with full tooltips, and exports the interactive plot to `tsne_3d.html` (methodology: `docs/tsne_method.md`).
 
 Once the embedding run (section 5 of notebook 02) has been executed, results are written to `output/embeddings/`:
 
@@ -49,6 +50,11 @@ Once the embedding run (section 5 of notebook 02) has been executed, results are
 | `unique_texts.csv` | one row per unique text incl. all document IDs sharing it and its token count |
 | `metadata.json` | model, quantization, server build, dimension and the cleaning rules used |
 | `top_neighbours.csv` | the 5 most similar documents per document (cosine similarity) |
+| `tsne_3d.csv` | 3D t-SNE coordinates plus per-text metadata (title, year, language, doc IDs) |
+| `tsne_3d.html` | interactive 3D scatter (Plotly), coloured by language and by year, with tooltips |
+| `tsne_3d_projection.png` | static 2D projections of the 3D t-SNE, coloured by language |
+| `tsne_metadata.json` | t-SNE parameters, per-run metrics and the selection rationale |
+
 | `cache/` | one `.npy` per embedded text, so an interrupted run resumes; not versioned |
 
 
