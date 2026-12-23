@@ -58,6 +58,12 @@ Once the embedding run (section 5 of notebook 02) has been executed, results are
 | `cache/` | one `.npy` per embedded text, so an interrupted run resumes; not versioned |
 
 
+### Request clustering
+
+The Harrier analysis is at the end of [the getting started notebook](notebooks/00_getting_started.ipynb).
+It uses the IDs retained by the letter filter and includes the clustering comparison, a request-themed
+t-SNE plot, Elbow, Silhouette and Dunn curves, and the 10,000-seed K-Means experiment.
+
 ### Column List documents_enriched.csv
 
 All attributes are retrieved from the raw text using named entity recognition (NER) and large language models.

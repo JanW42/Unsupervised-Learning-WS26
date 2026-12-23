@@ -1,3 +1,6 @@
 .DS_Store
-.venv/
 output/embeddings/cache/
+.tmp/
+tmp/
+.venv/
+venv/
