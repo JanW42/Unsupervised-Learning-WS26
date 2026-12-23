@@ -1,5 +1,20 @@
 # Description of documents
 
+## Project introduction
+
+This project applies unsupervised learning to 3,839 historical petitions addressed to Pope Pius XII and Vatican officials. We use text mining, embeddings and clustering to explore what petitioners asked for, how their requests changed over time, and which letters concern the same case.
+
+<table>
+  <tr>
+    <td width="50%"><a href="src/PP1.png"><img src="src/PP1.png" alt="Unsupervised Learning interim presentation, winter semester 2026/27"></a></td>
+    <td width="50%"><a href="src/PP2.png"><img src="src/PP2.png" alt="Historical context and archival research behind the petitions"></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="src/PP3.png"><img src="src/PP3.png" alt="Corpus overview showing dates, languages, text length and missing metadata"></a></td>
+    <td width="50%"><a href="src/PP4.png"><img src="src/PP4.png" alt="Comparison of letter similarities using TF-IDF, GloVe and Harrier embeddings"></a></td>
+  </tr>
+</table>
+
 ## First findings
 
 ### Corpus and language
