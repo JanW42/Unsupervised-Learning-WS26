@@ -1,5 +1,43 @@
 # Description of documents
 
+## First findings
+
+### Corpus and language
+
+The corpus contains 3,839 petition letters. Using the first year in each title, the largest group is from 1940 (1,251 letters). August 1940 has the most letters with a valid exact title date (148). The structured date fields provide a date for only 11 letters. [Descriptive analysis](notebooks/01_descriptive_analysis_rawdata.ipynb)
+
+![Monthly letter counts for the middle 99% of valid exact title dates, with a peak in August 1940](src/letters-over-time.png)
+
+The text-mining pipeline separates the original transcription from translations and editorial notes in `text_body`. Among 693 letters with a translation and a known non-German original language, automatic language detection agrees with the edition for 35.5% using `raw_text` and 93.9% using the transcription alone. [Text mining](notebooks/04_text_mining.ipynb)
+
+### How requests changed over time
+
+Year-specific TF-IDF keywords and LDA topic proportions show a shift from racial laws in 1938–39 to Brazilian visas in 1940–41 and deportation and camps from 1942. The mean LDA topic proportion for Brazilian visas peaks at 33% in 1940, while the camp topic rises from 5% in 1938 to 21% in 1943. Both analyses use unchecked machine-generated English summaries and request fields. The final years have smaller samples (117 letters in 1944 and 41 in 1945). [Text mining](notebooks/04_text_mining.ipynb)
+
+![Heatmap of mean LDA topic proportions for each year from 1938 to 1945](src/lda-topics-by-year.png)
+
+### Finding letters from the same case
+
+Among the 2,433 letters that share a historian-assigned case with another letter, the five nearest neighbours include a letter from the same case for 67% with TF-IDF on the original transcription, 57% with TF-IDF on the machine-generated English text, 47% with Harrier embeddings of `raw_text`, and 24% with averaged GloVe vectors. [Text mining](notebooks/04_text_mining.ipynb)
+
+![Top-five same-case retrieval rates and share of neighbours in another language for four text representations](src/letter-neighbour-comparison.png)
+
+### Harrier embeddings and clustering
+
+The 3D t-SNE view contains 3,837 unique embeddings after collapsing identical cleaned texts. In the selected projection (perplexity 10, seed 42), 82.5% of the 30 nearest neighbours share the same recorded language group on average, with missing main languages grouped as unknown. The mean Jaccard similarity of the 10-neighbour sets is about 0.48 for each of the two alternate seeds compared with seed 42. [t-SNE notebook](notebooks/03_tsne_visualization.ipynb) · [Interactive 3D view](output/embeddings/tsne_3d.html)
+
+![Three two-dimensional views of the 3D Harrier t-SNE projection, coloured by recorded language group](src/harrier-language-tsne.png)
+
+The request clustering uses 3,791 unique embeddings from 3,792 letters with at least 20 words in the letter body. In the saved notebook run, K-means with eight clusters after language centring and PCA has little association with the recorded language (adjusted mutual information 0.014). The similarity of extracted requests on the validation set is 0.0057 above the permutation baseline. Six clusters are more stable under subsampling (adjusted Rand index 0.95 versus 0.67), and the median agreement with the eight-cluster reference over 10,000 single-initialisation runs is 0.668. These results support treating the request groups as exploratory. [Clustering notebook](notebooks/00_getting_started.ipynb)
+
+![t-SNE of the filtered letters coloured by eight request clusters, with missing extracted requests shown in grey](src/harrier-request-clusters.png)
+
+In the K-means diagnostics, the elbow is at `k = 6`. Silhouette and Dunn both peak at `k = 2` in the saved notebook run. The silhouette at `k = 8` is 0.044. [Clustering notebook](notebooks/00_getting_started.ipynb)
+
+![K-means inertia, silhouette and Dunn curves across cluster counts, with the elbow and score peaks marked](src/kmeans-k-diagnostics.png)
+
+[Variation across 10,000 initialisations](src/kmeans-seed-spread.png)
+
 
 ### Column List documents_rawdata.csv
 
@@ -58,12 +96,6 @@ Once the embedding run (section 5 of notebook 02) has been executed, results are
 
 | `cache/` | one `.npy` per embedded text, so an interrupted run resumes; not versioned |
 
-
-### Request clustering
-
-The Harrier analysis is at the end of [the getting started notebook](notebooks/00_getting_started.ipynb).
-It uses the IDs retained by the letter filter and includes the clustering comparison, a request-themed
-t-SNE plot, Elbow, Silhouette and Dunn curves, and the 10,000-seed K-Means experiment.
 
 ### Column List documents_enriched.csv
 
