@@ -1,5 +1,6 @@
 .DS_Store
 output/embeddings/cache/
+output/text_mining/cache/
 .tmp/
 tmp/
 .venv/
